@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساعدك الذكي الذي لا ينام | الذكاء الاصطناعي</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- GENEL AYARLAR VE RENKLER --- */
+        :root {
+            --primary: #4F46E5; /* Göz alıcı mor/mavi */
+            --secondary: #EC4899; /* Canlı pembe */
+            --bg-color: #0F172A; /* Koyu lacivert arka plan */
+            --card-bg: #1E293B; /* Kart arka planı */
+            --text-light: #F8FAFC;
+            --text-gray: #94A3B8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR (ÜST MENÜ) --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3);
+        }
+
+        /* --- HERO (ANA EKRAN) --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+            background: radial-gradient(circle at top, rgba(79, 70, 229, 0.15), var(--bg-color));
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.4;
+            margin-bottom: 24px;
+            max-width: 900px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 650px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        /* --- BÖLÜMLER --- */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(79, 70, 229, 0.5);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* --- FİYATLANDIRMA --- */
+        .pricing-card {
+            background-color: var(--card-bg);
+            padding: 50px 30px;
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+        }
+
+        .pricing-card.pro {
+            border: 2px solid var(--primary);
+            transform: scale(1.05);
+            background: linear-gradient(180deg, rgba(79, 70, 229, 0.1) 0%, var(--card-bg) 100%);
+        }
+
+        .pricing-card.pro::before {
+            content: 'الأكثر طلباً';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .pricing-card h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 30px 0;
+            text-align: right;
+        }
+
+        .pricing-card ul li {
+            margin-bottom: 15px;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+        }
+
+        .pricing-card ul li::before {
+            content: '✔️';
+            margin-left: 10px; /* RTL için margin-left olarak değiştirildi */
+            font-size: 14px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0B1120;
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* =========================================
+           SCROLL ANİMASYONLARI (YANLARDAN GELME)
+           ========================================= */
+        .hidden-right {
+            opacity: 0;
+            transform: translateX(150px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .hidden-left {
+            opacity: 0;
+            transform: translateX(-150px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .hidden-bottom {
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .show {
+            opacity: 1;
+            transform: translate(0);
+        }
+
+        /* --- MOBİL UYUM (RESPONSIVE) --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .pricing-card.pro { transform: scale(1); }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">المساعد <span>الذكي</span></a>
+        <a href="#iletisim" class="btn">ابدأ الآن</a>
+    </nav>
+
+    <header class="hero hidden-bottom">
+        <h1>موظفك الذكي الذي لا ينام: نظام دعم العملاء على مدار الساعة 7/24</h1>
+        <p>رد على عملائك في ثوانٍ بمجرد طرح السؤال، وقم بأتمتة مبيعاتك عبر واتساب وإنستغرام. وداعاً لخسارة العملاء بسبب التأخير!</p>
+        <a href="#ozellikler" class="btn" style="padding: 15px 40px; font-size: 18px;">اكتشف النظام</a>
+    </header>
+
+    <section id="sorunlar" style="background-color: rgba(15, 23, 42, 0.5);">
+        <h2 class="section-title hidden-bottom">لماذا تحتاج إلى هذا النظام؟</h2>
+        <div class="grid">
+            <div class="card hidden-right">
+                <h3 style="color: #F87171;">⏳ ردود متأخرة</h3>
+                <p>العميل الذي ينتظر يذهب للمنافسين. حوّل كل رسالة إلى فرصة بيع من خلال ردود فورية وذكية.</p>
+            </div>
+            <div class="card hidden-bottom">
+                <h3 style="color: #60A5FA;">📱 رسائل مشتتة</h3>
+                <p>واتساب، إنستغرام، فيسبوك... اجمع وأدر جميع الرسائل من كل المنصات في لوحة ذكية واحدة.</p>
+            </div>
+            <div class="card hidden-left">
+                <h3 style="color: #FBBF24;">🌙 خارج أوقات العمل</h3>
+                <p>حتى أثناء نومك أنت وفريقك، متجرك الرقمي يبقى مفتوحاً. دع الذكاء الاصطناعي يخدم عملائك ليلاً ونهاراً.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="ozellikler">
+        <h2 class="section-title hidden-bottom">ماذا نقدم لك؟</h2>
+        <div class="grid">
+            <div class="card hidden-right">
+                <h3>🤖 ذكاء اصطناعي مدرب خصيصاً لعملك</h3>
+                <p>ليس مجرد روبوت عادي. إنه مساعد رقمي محترف يتعلم منتجاتك، أسعارك، ونبرة صوت علامتك التجارية.</p>
+            </div>
+            <div class="card hidden-bottom">
+                <h3>💬 تجربة عميل مثالية (CRM)</h3>
+                <p>سيناريوهات تحول الزائر إلى عميل. يحدد المواعيد، يأخذ العناوين، ويوجه المحادثة نحو البيع.</p>
+            </div>
+            <div class="card hidden-left">
+                <h3>📊 جميع المنصات في مكان واحد</h3>
+                <p>رسائل إنستغرام، واتساب بزنس، المحادثة المباشرة للموقع، وفيسبوك.. كلها في شاشة واحدة يتابعها فريقك.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="fiyatlandirma" style="background-color: rgba(15, 23, 42, 0.5);">
+        <h2 class="section-title hidden-bottom">الباقات المناسبة لعملك</h2>
+        <div class="grid" style="align-items: center;">
+            
+            <div class="pricing-card hidden-right">
+                <h3>الباقة الأساسية</h3>
+                <p style="color: var(--text-gray); margin-bottom: 20px;">لاحتياجات الأتمتة الأساسية</p>
+                <ul>
+                    <li>ربط واتساب وإنستغرام</li>
+                    <li>قوائم ذكية وردود سريعة</li>
+                    <li>محادثات غير محدودة</li>
+                    <li>وصول لـ 5 موظفين</li>
+                </ul>
+                <a href="#iletisim" class="btn" style="width: 100%;">احصل على التفاصيل</a>
+            </div>
+
+            <div class="pricing-card pro hidden-bottom">
+                <h3>الباقة الاحترافية</h3>
+                <p style="color: var(--text-gray); margin-bottom: 20px;">مساعد مبيعات متقدم مدعوم بالذكاء الاصطناعي</p>
+                <ul>
+                    <li>كل ما في الباقة الأساسية</li>
+                    <li>الرد على الأسئلة المفتوحة بالذكاء الاصطناعي</li>
+                    <li>الاستماع للرسائل الصوتية والرد عليها</li>
+                    <li>2,500 رسالة ذكاء اصطناعي شهرياً</li>
+                    <li>وصول لـ 15 موظفاً</li>
+                </ul>
+                <a href="#iletisim" class="btn" style="width: 100%;">احصل على التفاصيل</a>
+            </div>
+
+            <div class="pricing-card hidden-left">
+                <h3>باقة الحجوزات</h3>
+                <p style="color: var(--text-gray); margin-bottom: 20px;">مخصصة للعيادات والصالونات</p>
+                <ul>
+                    <li>كل ما في الباقة الاحترافية</li>
+                    <li>حجز المواعيد تلقائياً داخل المحادثة</li>
+                    <li>تذكير تلقائي بالمواعيد</li>
+                    <li>7,500 رسالة ذكاء اصطناعي شهرياً</li>
+                </ul>
+                <a href="#iletisim" class="btn" style="width: 100%;">احصل على التفاصيل</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="iletisim">
+        <h2 class="hidden-bottom" style="margin-bottom: 20px;">هل أنت مستعد لأتمتة مبيعاتك؟</h2>
+        <p class="hidden-bottom" style="color: var(--text-gray); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+            لا تجعل عملاءك ينتظرون. يستغرق إعداد النظام حوالي 14-21 يوماً، وإذا لم تكن راضياً خلال أول 30 يوماً، يمكنك استرداد أموالك!
+        </p>
+        <a href="https://wa.me/" class="btn hidden-bottom" style="font-size: 1.2rem; padding: 15px 50px;">تواصل معنا عبر واتساب</a>
+        
+        <div style="margin-top: 60px; color: var(--text-gray); font-size: 0.9rem;">
+            &copy; 2026 المساعد الذكي. جميع الحقوق محفوظة. <br>
+            <span style="font-size: 0.8rem; opacity: 0.7;">(تم تصميم هذا الموقع مستلهماً من رؤية Agentlly.ai)</span>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, {
+            threshold: 0.15 
+        });
+
+        const hiddenElements = document.querySelectorAll('.hidden-left, .hidden-right, .hidden-bottom');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
